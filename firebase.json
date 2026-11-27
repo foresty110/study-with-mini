@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "study-with-mini",
     "public": "dist",
     "ignore": [
       "firebase.json",
