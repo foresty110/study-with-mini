@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 300">
+  <defs>
+    <g id="stars" fill="#fff2c3">
+      <path d="M88 55h3v-5h3v5h5v3h-5v5h-3v-5h-3z"/>
+      <path d="M239 101h2v-4h2v4h4v2h-4v4h-2v-4h-2z"/>
+      <path d="M386 43h3v-5h3v5h5v3h-5v5h-3v-5h-3z"/>
+      <path d="M441 152h2v-4h2v4h4v2h-4v4h-2v-4h-2z"/>
+      <circle cx="148" cy="138" r="2"/>
+      <circle cx="328" cy="80" r="1.7"/>
+    </g>
+  </defs>
+  <use href="#stars" x="0" y="0" opacity=".18"/>
+  <use href="#stars" x="550" y="0" opacity=".39"/>
+  <use href="#stars" x="1100" y="0" opacity=".68"/>
+  <use href="#stars" x="1650" y="0" opacity=".33"/>
+</svg>

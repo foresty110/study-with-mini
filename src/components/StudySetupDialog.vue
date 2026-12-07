@@ -1,18 +1,23 @@
 <script setup>
 import { reactive, ref } from 'vue'
+const props = defineProps({ maxMinutes: { type: Number, default: 960 } })
 const emit = defineEmits(['start'])
 const dialog = ref(null)
 const draft = reactive({ goal: '', minutes: 25, reward: '' })
 const durationChoice = ref(25)
+const durationError = ref('')
 const presetMinutes = [25, 50, 90]
 function open(values) {
   Object.assign(draft, values)
-  const minutes = Number(values.minutes)
+  draft.minutes = Math.min(Math.max(1, Number(values.minutes) || 25), Math.max(1, props.maxMinutes))
+  durationError.value = ''
+  const minutes = Number(draft.minutes)
   durationChoice.value = presetMinutes.includes(minutes) ? minutes : 'custom'
   dialog.value.showModal()
 }
 function adjustCustomDuration(amount) {
-  draft.minutes = Math.max(1, (Number(draft.minutes) || 1) + amount)
+  draft.minutes = Math.min(props.maxMinutes, Math.max(1, (Number(draft.minutes) || 1) + amount))
+  durationError.value = ''
   durationChoice.value = 'custom'
 }
 function submit() {
@@ -23,6 +28,10 @@ function submit() {
   }
   const minutes = Number(draft.minutes)
   if (!Number.isSafeInteger(minutes) || minutes < 1) return
+  if (minutes > props.maxMinutes) {
+    durationError.value = `오늘은 최대 ${props.maxMinutes}분까지 공부할 수 있어요.`
+    return
+  }
   dialog.value.close()
   emit('start', { goal, minutes, reward: draft.reward.trim() })
 }
@@ -46,7 +55,7 @@ defineExpose({ open })
           <p class="duration-hint">자주 쓰는 시간을 고르거나 직접 설정할 수 있어요.</p>
           <div class="duration-options">
             <label v-for="minutes in presetMinutes" :key="minutes" class="duration-option" :class="{ 'is-selected': durationChoice === minutes }">
-              <input v-model="durationChoice" type="radio" name="duration-choice" :value="minutes" @change="draft.minutes = minutes" />
+              <input v-model="durationChoice" type="radio" name="duration-choice" :value="minutes" :disabled="minutes > maxMinutes" @change="draft.minutes = minutes; durationError = ''" />
               <span class="duration-option-value">{{ minutes }}<small>분</small></span>
             </label>
           </div>
@@ -54,11 +63,12 @@ defineExpose({ open })
             <span class="custom-duration-label">직접 입력</span>
             <button type="button" aria-label="5분 줄이기" @click="adjustCustomDuration(-5)">−</button>
             <label class="sr-only" for="study-minutes">집중 시간(분)</label>
-            <input id="study-minutes" v-model.number="draft.minutes" type="text" inputmode="numeric" pattern="[0-9]*" required @input="durationChoice = 'custom'" />
+            <input id="study-minutes" v-model.number="draft.minutes" type="text" inputmode="numeric" pattern="[0-9]*" required @input="durationChoice = 'custom'; durationError = ''" />
             <span class="custom-duration-unit" aria-hidden="true">분</span>
             <button type="button" aria-label="5분 늘리기" @click="adjustCustomDuration(5)">＋</button>
           </div>
         </fieldset>
+        <p v-if="durationError" class="duration-error" role="alert">{{ durationError }}</p>
         <div class="field">
           <label for="study-reward">끝나고 나에게 줄 보상</label>
           <input id="study-reward" v-model="draft.reward" type="text" placeholder="예: 좋아하는 간식 먹기" autocomplete="off" />

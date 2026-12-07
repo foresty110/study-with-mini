@@ -1,7 +1,7 @@
 import { getApp, getApps, initializeApp } from 'firebase/app'
 import { getAuth, GoogleAuthProvider } from 'firebase/auth'
 import { getFirestore } from 'firebase/firestore'
-import { getAnalytics, isSupported } from 'firebase/analytics'
+import { getAnalytics, isSupported, logEvent } from 'firebase/analytics'
 
 let services
 function getFirebaseConfig() {
@@ -28,10 +28,21 @@ export function getFirebaseServices() {
   return services
 }
 
-export async function initializeAnalytics() {
+async function loadAnalytics() {
   const config = getFirebaseConfig()
   if (!config.measurementId || [config.apiKey, config.authDomain, config.projectId, config.appId].some(value => !value)) return
   if (await isSupported()) {
-    getAnalytics(getFirebaseApp())
+    return getAnalytics(getFirebaseApp())
   }
+}
+
+let analyticsReady
+export function initializeAnalytics() {
+  return analyticsReady ??= loadAnalytics()
+}
+
+export function trackStudyEvent(name, params = {}) {
+  void initializeAnalytics().then(analytics => {
+    if (analytics) logEvent(analytics, name, params)
+  }).catch(() => {})
 }

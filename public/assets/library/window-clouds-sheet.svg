@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 300">
+  <defs>
+    <g id="clouds" fill="#fff8da">
+      <path opacity=".08" d="M20 93h21V82h23V71h52v10h34v13h21v16H20z"/>
+      <path opacity=".1" d="M296 143h24v-12h31v-10h62v10h29v12h28v16H296z"/>
+      <path opacity=".07" d="M101 205h36v-10h31v-12h58v12h25v10h22v14H101z"/>
+      <path opacity=".08" d="M432 57h18V47h30v-9h38v9h20v10h12v14H432z"/>
+    </g>
+  </defs>
+  <use href="#clouds" x="0" y="0"/>
+  <use href="#clouds" x="558" y="1"/>
+  <use href="#clouds" x="1116" y="-1"/>
+  <use href="#clouds" x="1674" y="1"/>
+</svg>
