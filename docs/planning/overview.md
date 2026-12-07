@@ -1,6 +1,6 @@
 # Study with Mini 프로젝트 개요
 
-Study with Mini는 공부할 목표와 시간을 정하고, 동화 속 도서관에서 내 캐릭터와 함께 공부하는 웹 타이머다.
+Study with Mini는 공부할 목표와 시간을 정하고, 마법 같은 카페에서 내 캐릭터와 함께 공부하는 웹 타이머다.
 
 ## 기획 의도
 
@@ -16,8 +16,9 @@ Study with Mini는 공부할 목표와 시간을 정하고, 동화 속 도서관
 
 ## 기능별 기획
 
-- [공부 세션](features/study-session.md): 타이머, 일시정지, 탭 이탈, 재방문
+- [공부 세션](features/study-session.md): 타이머, 일시정지, 탭 이탈, 하루 16시간 제한
+- [일일 현황](features/daily-status.md): 날짜와 시각, 남은 스테미너, 개인 디데이
 - [종료와 보상](features/completion.md): 성공·중도 종료, 실제 공부 내용
 - [공부 기록](features/records.md): 목록, 상세 보기, 삭제
 - [로그인](features/auth.md): 비회원 이용, 구글 로그인, 기록 이전
-- [도서관과 캐릭터](features/library.md): 캐릭터, 애니메이션, 책장
+- [카페와 캐릭터](features/library.md): 입장 문, 캐릭터, 책장
