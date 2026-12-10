@@ -6,6 +6,39 @@ service cloud.firestore {
       match /records/{recordId} {
         allow read, write: if request.auth != null && request.auth.uid == userId;
       }
+      match /growthAwards/{sessionId} {
+        allow read, create: if request.auth != null && request.auth.uid == userId;
+      }
+      match /plans/{dayKey} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+      match /feedbackDays/{dayKey}/entries/{slot} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow create: if request.auth != null
+          && request.auth.uid == userId
+          && slot.matches('^(10|[1-9])$')
+          && dayKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && request.resource.data.keys().hasOnly(['title', 'content', 'submittedDayKey', 'submittedAt'])
+          && request.resource.data.keys().hasAll(['title', 'content', 'submittedDayKey', 'submittedAt'])
+          && request.resource.data.title is string
+          && request.resource.data.title.size() > 0
+          && request.resource.data.title.size() <= 100
+          && request.resource.data.content is string
+          && request.resource.data.content.size() > 0
+          && request.resource.data.content.size() <= 1000
+          && request.resource.data.submittedDayKey == dayKey
+          && request.resource.data.submittedAt == request.time;
+        allow update, delete: if false;
+      }
+      match /rocketProjects/{projectId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId && projectId == 'current';
+        match /activities/{activityId} {
+          allow read, write: if request.auth != null && request.auth.uid == userId && projectId == 'current';
+        }
+        match /footsteps/{footstepId} {
+          allow read, write: if request.auth != null && request.auth.uid == userId && projectId == 'current';
+        }
+      }
     }
   }
 }

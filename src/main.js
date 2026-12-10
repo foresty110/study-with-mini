@@ -1,6 +1,8 @@
 import { createApp } from 'vue'
 import App from './App.vue'
+import './fonts.css'
 import './style.css'
+import './growth-theme.css'
 import { initializeAnalytics } from './lib/firebase'
 
 createApp(App).mount('#app')

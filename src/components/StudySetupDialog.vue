@@ -3,13 +3,13 @@ import { reactive, ref } from 'vue'
 const props = defineProps({ maxMinutes: { type: Number, default: 960 } })
 const emit = defineEmits(['start'])
 const dialog = ref(null)
-const draft = reactive({ goal: '', minutes: 25, reward: '' })
-const durationChoice = ref(25)
+const draft = reactive({ minutes: 15, reward: '' })
+const durationChoice = ref(15)
 const durationError = ref('')
-const presetMinutes = [25, 50, 90]
+const presetMinutes = [15, 30, 60]
 function open(values) {
   Object.assign(draft, values)
-  draft.minutes = Math.min(Math.max(1, Number(values.minutes) || 25), Math.max(1, props.maxMinutes))
+  draft.minutes = Math.min(Math.max(1, Number(values.minutes) || 15), Math.max(1, props.maxMinutes))
   durationError.value = ''
   const minutes = Number(draft.minutes)
   durationChoice.value = presetMinutes.includes(minutes) ? minutes : 'custom'
@@ -21,11 +21,6 @@ function adjustCustomDuration(amount) {
   durationChoice.value = 'custom'
 }
 function submit() {
-  const goal = draft.goal.trim()
-  if (!goal) {
-    dialog.value.querySelector('#study-goal').focus()
-    return
-  }
   const minutes = Number(draft.minutes)
   if (!Number.isSafeInteger(minutes) || minutes < 1) return
   if (minutes > props.maxMinutes) {
@@ -33,7 +28,7 @@ function submit() {
     return
   }
   dialog.value.close()
-  emit('start', { goal, minutes, reward: draft.reward.trim() })
+  emit('start', { minutes, reward: draft.reward.trim() })
 }
 defineExpose({ open })
 </script>
@@ -43,13 +38,9 @@ defineExpose({ open })
     <div class="dialog-inner">
       <button type="button" class="dialog-close" aria-label="입력창 닫기" @click="dialog.close()">×</button>
       <p class="dialog-ornament" aria-hidden="true">✦</p>
-      <h2 id="setup-title">오늘은 무엇을 공부할까요?</h2>
-      <p class="dialog-intro">목표를 정하고, 잠시 공부에 집중해 봐요.</p>
+      <h2 id="setup-title">얼마나 집중할까요?</h2>
+      <p class="dialog-intro">집중할 시간과 공부 후 보상을 정해 주세요.</p>
       <form @submit.prevent="submit">
-        <div class="field">
-          <label for="study-goal">공부할 목표</label>
-          <input id="study-goal" v-model="draft.goal" type="text" placeholder="예: 영어 단어 30개 외우기" required autofocus autocomplete="off" />
-        </div>
         <fieldset class="field duration-fieldset">
           <legend id="study-minutes-label">집중할 시간</legend>
           <p class="duration-hint">자주 쓰는 시간을 고르거나 직접 설정할 수 있어요.</p>

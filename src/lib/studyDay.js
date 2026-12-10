@@ -15,10 +15,3 @@ export function formatStudyHours(milliseconds, roundUp = false) {
   const rest = minutes % 60
   return hours ? `${hours}시간${rest ? ` ${rest}분` : ''}` : `${rest}분`
 }
-
-export function ddayLabel(targetDay, todayDay) {
-  if (!targetDay) return ''
-  const distance = Math.round((Date.parse(`${targetDay}T00:00:00Z`) - Date.parse(`${todayDay}T00:00:00Z`)) / 86_400_000)
-  if (!Number.isFinite(distance)) return ''
-  return distance > 0 ? `D-${distance}` : distance < 0 ? `D+${Math.abs(distance)}` : 'D-Day'
-}

@@ -69,7 +69,7 @@ export async function addDailyStudyTime(userId, dayKey, milliseconds) {
   })
 }
 
-export async function savePersonalDday(userId, title, date) {
+export async function saveHomeProfile(userId, homeProfile) {
   const { reference } = profileRef(userId)
-  await setDoc(reference, { dday: { title, date } }, { merge: true })
+  await setDoc(reference, { homeProfile }, { merge: true })
 }

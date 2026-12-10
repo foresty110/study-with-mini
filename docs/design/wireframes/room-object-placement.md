@@ -47,6 +47,7 @@
 ## 리소스
 
 - 배치 대상 오브젝트: [레벨별 오브젝트 목록](../../planning/proposed/room-growth-objects.md)에 지정된 이미지 리소스.
+- 원룸 오브젝트 이미지: `public/assets/library/studio-objects-atlas.png`.
 - 새 UI 리소스가 필요한지는 미결정 사항에서 정한다.
 
 ## 완료 조건
